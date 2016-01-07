@@ -91,6 +91,12 @@ Title | Unit
 :---: | :---:
 Radians | rad
 Degrees | deg
+
+# Angular Speed
+Title | Unit
+:---: | :---:
+Radians per Second | rad/s
+Degrees per Second | deg/s
 Revolutions per Minute | rpm
 
 # Percentage
