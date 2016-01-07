@@ -91,6 +91,7 @@ Title | Unit
 :---: | :---:
 Radians | rad
 Degrees | deg
+Revolutions per Minute | rpm
 
 # Percentage
 Title | Unit
