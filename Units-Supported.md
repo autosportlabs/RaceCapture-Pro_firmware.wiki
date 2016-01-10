@@ -8,7 +8,7 @@ Units are categorized into groups.  A unit will be able to be converted to any o
 Title | Unit
 :---: | :---:
 Meter | m
-Kilometer | Km
+Kilometer | km
 Feet | ft
 Mile | mi
 
@@ -29,7 +29,7 @@ Gallon | gal
 # Mass
 Title | Unit
 :---: | :---:
-Kilogram | Kg
+Kilogram | kg
 Pound | lb
 
 # Pressure
@@ -44,8 +44,8 @@ Bar | bar
 Title | Unit
 :---: | :---:
 Meters/Sec | m/s
-Kilometers per Hour | Kph
-Miles per Hour | Mph
+Kilometers per Hour | kph
+Miles per Hour | mph
 
 # Time
 Title | Unit
@@ -66,8 +66,8 @@ Title | Unit
 :---: | :---:
 Joules | J
 British Thermal Unit | btu
-Watt Hour | Whr
-Kilowatt Hour | KWh
+Watt Hour | Wh
+Kilowatt Hour | kWh
 
 # Force
 Title | Unit
@@ -99,7 +99,17 @@ Radians per Second | rad/s
 Degrees per Second | deg/s
 Revolutions per Minute | rpm
 
+# Frequency
+Title | Unit
+:---: | :---:
+Hertz | Hz
+
 # Percentage
 Title | Unit
 :---: | :---:
 Percentage | %
+
+# Counting
+Title | Unit
+:---: | :---:
+Count | #
