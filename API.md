@@ -1,4 +1,106 @@
 This page contains descriptions about the RaceCapture & RaceCapture/Pro JSON APIs.  It is a work in progress.
+# Overview
+TODO
+
+# APIs
+## Auto Logger
+* Since: 2.10.0
+
+The Auto Logger Subsystem is responsible for enabling/disabling logging automatically based on speed and time parameters.
+Starting occurs when speed is kept above a user defined value for a user defined period of time.  Stopping occurs when speed
+is kept below a user defined value for a user defined period of time.
+
+### Objects
+#### SpeedTime
+The speed time object contains the speed and time parameters that will be used to start or stop logging.
+
+| Name | Type | Units | Description |
+|------|------|-------|-------------|
+| speed | float | MPH | The speed that must be maintained to start logging. |
+| time | uint | Seconds | The time that must be reached to stop logging. |
+
+```json
+{
+"speed": 23.4,
+"time": 3
+}
+
+```
+### Actions
+#### getAutoLoggerCfg
+This call will return the configuration of the auto logger. Here is what to expect
+
+| Name | Type | Units | Description |
+|------|------|-------|-------------|
+| active | boolean | true/false | Whether or not the subsystem should be active. Applies instantly. |
+| start | object | SpeedTime | An speed time object containing all information about the start config. |
+| stop | object | SpeedTime | An speed time object containing all information about the stop config. |
+
+##### Example
+###### Request
+```json
+{
+"getAutoLoggerCfg":1
+}
+
+```
+###### Response
+
+```json
+{
+"autoLoggerCfg":
+	{
+	"active": true,
+	"start":
+		{
+		"speed": 23.4,
+		"time": 3
+		},
+	"stop":
+		{
+		"speed": 3.4,
+		"time": 30
+		}
+	}
+}
+```
+#### setAutoLoggerCfg
+This call will set the configuration of the auto logger. Here is what to supply
+
+| Name | Type | Units | Description |
+|------|------|-------|-------------|
+| active | boolean | true/false | Whether or not the subsystem should be active. Applies instantly. |
+| start | object | SpeedTime | An speed time object containing all information about the start config. |
+| stop | object | SpeedTime | An speed time object containing all information about the stop config. |
+
+##### Example
+###### Request
+```json
+{
+"setAutoLoggerCfg":
+	{
+	"active": true,
+	"start":
+		{
+		"speed": 23.4,
+		"time": 3
+		},
+	"stop":
+		{
+		"speed": 3.4,
+		"time": 30
+		}
+	}
+}
+
+```
+###### Response
+
+```json
+{
+"setAutoLoggerCfg": 1
+}
+```
 
 ## WiFi 
 This page describes the JSON commands for controlling WiFi settings in firmware.
