@@ -83,7 +83,7 @@ of the object need to contain:
 ```json
 {"setWifiCfg":
 	{
-	"active":true
+	"active":true,
 	"ap":
 		{
 		"active":true,
