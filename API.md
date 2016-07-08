@@ -47,20 +47,20 @@ This call will return all the WiFi configuraiton information in an object named 
 ###### Response
 
 ```json
-{ "wifi":
+{ "wifiCfg":
 	{
 	"active": true,
 	"client":
 		{
 		"active": true,
 		"ssid": "FooBar",
-		"passwd": "BazBiz"
+		"password": "BazBiz"
 		},
 	"ap":
 		{
 		"active": false,
 		"ssid": "Some AP Name",
-		"passwd": "NotPassword",
+		"password": "NotPassword",
 		"channel": 3,
 		"encryption": "wpa2"
 		}
