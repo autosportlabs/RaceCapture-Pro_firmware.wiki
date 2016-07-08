@@ -102,7 +102,9 @@ This call will set the configuration of the auto logger. Here is what to supply
 }
 ```
 
-## WiFi 
+## WiFi
+* Since: 2.10.0
+
 This page describes the JSON commands for controlling WiFi settings in firmware.
 
 ### Objects
@@ -111,22 +113,22 @@ Below is a list of all objects that will be encountered when using this API alon
 #### Client
 A client object represents info about client wifi settings.
 
-| Name | Type | Description |
-|------|------|-------------|
-| active | boolean | Boolean that tells wheter or not client should be active |
-| ssid | string | The SSID of the client wireless network.  Max 24 characters |
-| password | string | Password to access the client wireless network.  Max 24 characters |
+| Name | Type | Units | Description |
+|------|------|-------|-------------|
+| active | boolean | true/false | Boolean that tells wheter or not client should be active |
+| ssid | string | N/A | The SSID of the client wireless network.  Max 24 characters |
+| password | string | N/A | Password to access the client wireless network.  Max 24 characters |
 
 #### AP
 An ap object represents info about the ap settings on for this wifi unit.
 
-| Name | Type | Description |
-|------|------|-------------|
-| active | boolean | Boolean that tells wheter or not ap should be active |
-| ssid | string | The SSID of the ap wireless network.  Max 24 characters |
-| password | string | Password to access the ap wireless network.  Max 24 characters |
-| channel | number | What channel should the AP reside on.  Valid values are 1 - 11 |
-| encryption | string | What type of encryption should be used. Only the following strings are valid: "none,wpa,wpa2,wpa/wpa2"|
+| Name | Type | Units | Description |
+|------|------|-------|-------------|
+| active | boolean | true/false | Boolean that tells wheter or not ap should be active |
+| ssid | string | N/A | The SSID of the ap wireless network.  Max 24 characters |
+| password | string | N/A | Password to access the ap wireless network.  Max 24 characters |
+| channel | number | uint | What channel should the AP reside on.  Valid values are 1 - 11 |
+| encryption | string | N/A | What type of encryption should be used. Only the following strings are valid: "none,wpa,wpa2,wpa/wpa2"|
 
 ### Actions
 This section describes what calls you may invoke to get/set information.
@@ -134,22 +136,24 @@ This section describes what calls you may invoke to get/set information.
 #### getWifiCfg
 This call will return all the WiFi configuraiton information in an object named "wifiCfg". Here is what to expect
 
-| Name | Type | Description |
-|------|------|-------------|
-| active | boolean | Whether or not the WiFi subsystem should be active. Applies on boot. |
-| ap | object | A AP object containing all information about the AP config. |
-| client | object | A Client object containing all information about the client config. |
+| Name | Type | Units | Description |
+|------|------|-------|-------------|
+| active | boolean | true/false | Whether or not the WiFi subsystem should be active. Applies on boot. |
+| ap | object | ap | A AP object containing all information about the AP config. |
+| client | object | client | A Client object containing all information about the client config. |
 
 ##### Example
 ###### Request
 ```json
-{"getWifiCfg":1}
-
+{
+"getWifiCfg": 1
+}
 ```
 ###### Response
 
 ```json
-{ "wifiCfg":
+{
+"wifiCfg":
 	{
 	"active": true,
 	"client":
@@ -174,16 +178,17 @@ This call will return all the WiFi configuraiton information in an object named 
 This is the object you would pass into to set various WiFi configurations. Here is what the contents
 of the object need to contain:
 
-| Name | Type | Description |
-|------|------|-------------|
-| active | boolean | Whether or not the WiFi subsystem should be active. Applies on boot. |
-| ap | object | A AP object containing all information about the AP config. |
-| client | object | A Client object containing all information about the client config. |
+| Name | Type | Units | Description |
+|------|------|-------|-------------|
+| active | boolean | true/false | Whether or not the WiFi subsystem should be active. Applies on boot. |
+| ap | object | ap | A AP object containing all information about the AP config. |
+| client | object | client | A Client object containing all information about the client config. |
 
 ##### Example
 ###### Request
 ```json
-{"setWifiCfg":
+{
+"setWifiCfg":
 	{
 	"active":true,
 	"ap":
@@ -207,6 +212,8 @@ of the object need to contain:
 ###### Response
 
 ```json
-{"setWifiCfg":1}
+{
+"setWifiCfg": 1
+}
 ```
 
