@@ -16,7 +16,7 @@ The speed time object contains the speed and time parameters that will be used t
 
 | Name | Type | Units | Description |
 |------|------|-------|-------------|
-| speed | float | MPH | The speed that must be maintained to start logging. |
+| speed | float | KPH | The speed that must be maintained to start logging. |
 | time | uint | Seconds | The time that must be reached to stop logging. |
 
 ```json
