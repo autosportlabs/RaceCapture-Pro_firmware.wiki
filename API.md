@@ -135,7 +135,7 @@ The flags array contains a collection of strings that indicate certain functiona
 
 ##### Example JSON
 ```json
-['bt','lua','usb']
+["bt","lua","usb"]
 ```
 
 #### Channels
@@ -151,11 +151,11 @@ given input/output interface.  All values are integers.
 | pwm | uint | count | The number of pulse width modulation output channels  |
 | timer | uint | count | The number of timer (pulse measurement) channels  |
 
-##### Example JSON
+g##### Example JSON
 ```json
 {
 "analog": 7,
-"can: 2,
+"can": 2,
 "gpio": 3,
 "imu": 6,
 "pwm": 3,
