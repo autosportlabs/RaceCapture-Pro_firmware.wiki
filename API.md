@@ -102,7 +102,8 @@ This call will set the configuration of the auto logger. Here is what to supply
 }
 ```
 
-<a name="Capabilities" href="#Capabilities">##</a> Capabilities
+<a name="Capabilities" href="#Capabilities"></a>
+## Capabilities
 * Since: before 2.8.0
 
 The capabilities API provides information about what the current hardware is
