@@ -102,6 +102,159 @@ This call will set the configuration of the auto logger. Here is what to supply
 }
 ```
 
+## Capabilities
+* Since: before 2.8.0
+
+The capabilities API provides information about what the current hardware is
+capable of doing.
+
+### Objects
+
+#### Flags
+The flags array contains a collection of strings that indicate certain functionality or support.  The presence of such a flag indicates that support is available on this device.  Otherwise the programmer assumes that support is not available.
+
+##### Descriptions
+| Name |  Description |
+|------|--------------|
+| activetrack | Support setting the active track in non-volatile fashion |
+| adc | Analog to digital converter support |
+| bt | Bluetooth support |
+| can | CAN bus support |
+| cell | Cellular support |
+| gpio | General purose input/output support |
+| gps | Global Positioning Satellite support |
+| imu | Inertia Measurement Unit support |
+| lua | Lua scripting support |
+| pwm | Pulsw width modulation generation output support |
+| telemstream | Supports telemetry streaming API |
+| timer | Timed pulse fprequency measurement support |
+| tracks | Track DB support |
+| usb | USB connectivity support |
+| wifi | WiFi support |
+
+##### Example JSON
+```json
+['bt','lua','usb']
+```
+
+#### Channels
+The channels object contains information on how many channels are available on any one
+given input/output interface.  All values are integers.
+
+| Name | Type | Units | Description |
+|------|------|-------|-------------|
+| analog | uint | count | The number of analog input channels.  |
+| can | uint | count | The number of CAN busses available for use |
+| gpio | uint | count | The number of general purpose input/output channels  |
+| imu | uint | count | The number of inertial input channels.  |
+| pwm | uint | count | The number of pulse width modulation output channels  |
+| timer | uint | count | The number of timer (pulse measurement) channels  |
+
+##### Example JSON
+```json
+{
+"analog": 7,
+"can: 2,
+"gpio": 3,
+"imu": 6,
+"pwm": 3,
+"timer": 3
+}
+```
+
+#### Sample Rates
+The sample rates object tells the program of the maximum sample rates available on a given interface.
+
+| Name | Type | Units | Description |
+|------|------|-------|-------------|
+| gps | uint | count | The maximum sample rate the GPS unit can sustain. |
+| sensor | uint | count | The maximum sample rate sustainable by our analog input. |
+
+##### Example JSON
+```json
+{
+"gps": 50,
+"sensor": 1000,
+}
+```
+
+#### Database Info
+The Database Info object contains information on how much capacity each internal
+database is capable of handling.
+
+| Name | Type | Units | Description |
+|------|------|-------|-------------|
+| script | uint | bytes | The number of bytes can be sent to the Lua Script area. |
+| sectors | uint | GPS Points | The number of sectors (including start and finish points) that may be sent with any one given track data object. |
+| tracks | uint | count | The maximum number of tracks that may be stored in the database  |
+
+##### Example JSON
+```json
+{
+"script": 8192,
+"sectors": 42,
+"tracks": 3
+}
+
+```
+
+### Actions
+#### getCapabilities
+This call will return the capabilities of the device.
+
+| Name | Type | Units | Description |
+|------|------|-------|-------------|
+| db | object | Database Info Object | Information about the database capabilities. |
+| channels | object | Channels Object | Information about channel availability. |
+| flags | array | Flags Array | An array of strings providing information about what features are available on this device. |
+
+##### Example JSON
+###### Request
+```json
+{
+"getCapabilities":1
+}
+
+```
+
+###### Response
+
+```json
+{
+"capabilities":
+	{
+	"flags":
+		[
+		"activetrack",
+		"adc",
+		"can",
+		"gps",
+		"imu",
+		"obd2",
+		"telemstream",
+		"usb",
+		"wifi"
+		],
+	"channels":
+		{
+		"analog":1,
+		"imu":7,
+		"can":1
+		},
+	"sampleRates":
+		{
+		"sensor":50,
+		"gps":50
+		},
+	"db":
+		{
+		"tracks":0,
+		"sectors":20
+		}
+	}
+}
+```
+
 ## WiFi
 * Since: 2.10.0
 
@@ -216,4 +369,3 @@ of the object need to contain:
 "setWifiCfg": 1
 }
 ```
-
